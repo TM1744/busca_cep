@@ -10,6 +10,13 @@ export default function HomeScreen({navigation}){
                     navigation.navigate('Cep')
                 }
             />
+
+            <Button
+                title="Geolocalização"
+                onPress={() =>
+                    navigation.navigate('Geo')
+                }
+            />
         </View>
     )
 }

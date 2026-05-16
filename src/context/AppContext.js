@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useContext, useEffect, useState } from "react";
 
 const AppContext = createContext();
@@ -20,7 +21,30 @@ export function AppProvider({ children }){
         }
     }
 
-    return false;
+    async function adicionarHistorico(item) {
+        try {
+            const novoHistorico = [item, ...historico];
+            setHistorico(novoHistorico);
+            await AsyncStorage.setItem('@historico_cep', JSON.stringify(novoHistorico));
+        } catch (error) {
+            console.log('Erro ao salvar histórico: ', error);
+        }
+    }
+
+    async function limparHistorico() {
+        try {
+            setHistorico([]);
+            await AsyncStorage.removeItem('@historico_cep');
+        } catch (error) {
+            console.log('Erro ao limpar histórico', error);
+        }
+    }
+
+    return (
+        <AppContext.Provider value ={{historico, adicionarHistorico, limparHistorico}}>
+            {children}
+        </AppContext.Provider>
+    )
 }
 
 export function useApp() {
